@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мінісайт — Головна</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="index.html">MiniSite</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          Меню
+        </button>
+        <nav id="primary-navigation" class="site-nav" aria-label="Головна навігація">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html" data-nav="index">Головна</a></li>
+            <li><a class="site-nav__link" href="pages/about.html" data-nav="about">Про нас</a></li>
+            <li><a class="site-nav__link" href="pages/contact.html" data-nav="contact">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" aria-label="Перемкнути тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Портфоліо та проєкти</h1>
+        <p>Оберіть категорію або відкрийте картку для деталей.</p>
+      </section>
+
+      <section class="section" aria-labelledby="portfolio-heading">
+        <h2 id="portfolio-heading">Роботи</h2>
+        <div class="filter-bar" role="group" aria-label="Фільтр за категорією">
+          <button type="button" class="filter-btn is-active" data-filter="all">Усі</button>
+          <button type="button" class="filter-btn" data-filter="learning">Навчання</button>
+          <button type="button" class="filter-btn" data-filter="projects">Проєкти</button>
+          <button type="button" class="filter-btn" data-filter="media">Медіа</button>
+        </div>
+        <div class="card-grid">
+          <article class="card" data-category="learning">
+            <img
+              class="card__image"
+              src="https://picsum.photos/seed/learn1/640/400"
+              alt=""
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Курс з веб-технологій</h3>
+            <p class="card__excerpt">Модулі HTML, CSS та основи JavaScript.</p>
+            <button type="button" class="card__open" data-modal-open="learn1">Деталі</button>
+          </article>
+          <article class="card" data-category="projects">
+            <img
+              class="card__image"
+              src="https://picsum.photos/seed/proj1/640/400"
+              alt=""
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Лендинг для події</h3>
+            <p class="card__excerpt">Адаптивна верстка та форма реєстрації.</p>
+            <button type="button" class="card__open" data-modal-open="proj1">Деталі</button>
+          </article>
+          <article class="card" data-category="media">
+            <img
+              class="card__image"
+              src="https://picsum.photos/seed/media1/640/400"
+              alt=""
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Відеоролик про продукт</h3>
+            <p class="card__excerpt">Сценарій, монтаж та субтитри.</p>
+            <button type="button" class="card__open" data-modal-open="media1">Деталі</button>
+          </article>
+          <article class="card" data-category="learning">
+            <img
+              class="card__image"
+              src="https://picsum.photos/seed/learn2/640/400"
+              alt=""
+              width="640"
+              height="400"
+              loading="lazy"
+            />
+            <h3 class="card__title">Доступність інтерфейсів</h3>
+            <p class="card__excerpt">Контраст, фокус та семантика.</p>
+            <button type="button" class="card__open" data-modal-open="learn2">Деталі</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Часті запитання</h2>
+        <div class="accordion" data-accordion>
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false" id="acc-btn-1">
+              Як звʼязатися щодо співпраці?
+            </button>
+            <div class="accordion__panel" role="region" aria-labelledby="acc-btn-1" hidden>
+              <p>Використайте форму на сторінці «Контакти» — відповімо протягом робочого дня.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false" id="acc-btn-2">
+              Чи є віддалений формат?
+            </button>
+            <div class="accordion__panel" role="region" aria-labelledby="acc-btn-2" hidden>
+              <p>Так, зустрічі та передача матеріалів можуть бути повністю онлайн.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false" id="acc-btn-3">
+              Які терміни типового проєкту?
+            </button>
+            <div class="accordion__panel" role="region" aria-labelledby="acc-btn-3" hidden>
+              <p>Залежить від обсягу; орієнтовно від одного до трьох тижнів для лендингу.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="footer-year"></span> MiniSite. Усі права застережено.</p>
+    </footer>
+
+    <button type="button" class="back-to-top" hidden aria-label="Повернутися вгору">
+      Вгору
+    </button>
+
+    <div class="modal" id="detail-modal" hidden>
+      <div class="modal__backdrop" data-modal-close tabindex="-1"></div>
+      <div
+        class="modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <button type="button" class="modal__close" data-modal-close aria-label="Закрити">
+          ×
+        </button>
+        <h3 id="modal-title" class="modal__title"></h3>
+        <p class="modal__body"></p>
+        <img class="modal__image" src="" alt="" hidden />
+      </div>
+    </div>
+  </body>
+</html>

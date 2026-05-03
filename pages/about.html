@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Про нас — Мінісайт</title>
+    <link rel="stylesheet" href="../styles/style.css" />
+    <script src="../js/main.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="../index.html">MiniSite</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          Меню
+        </button>
+        <nav id="primary-navigation" class="site-nav" aria-label="Головна навігація">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="../index.html" data-nav="index">Головна</a></li>
+            <li><a class="site-nav__link" href="about.html" data-nav="about">Про нас</a></li>
+            <li><a class="site-nav__link" href="contact.html" data-nav="contact">Контакти</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" aria-label="Перемкнути тему">
+          Тема
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Про команду</h1>
+        <p>Коротко про напрями роботи та етапи взаємодії з замовником.</p>
+      </section>
+
+      <section class="section prose">
+        <h2>Хто ми</h2>
+        <p>
+          Ми займаємось версткою, клієнтською логікою та базовим UX для невеликих сайтів і
+          лендингів. Нижче — етапи, які допомагають тримати процес прозорим.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="stages-heading">
+        <h2 id="stages-heading">Етапи роботи</h2>
+        <div class="accordion" data-accordion>
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false" id="ab-acc-1">
+              Бриф і уточнення цілей
+            </button>
+            <div class="accordion__panel" role="region" aria-labelledby="ab-acc-1" hidden>
+              <p>Збираємо вимоги, референси та обмеження по термінах і бюджету.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false" id="ab-acc-2">
+              Прототип і структура сторінок
+            </button>
+            <div class="accordion__panel" role="region" aria-labelledby="ab-acc-2" hidden>
+              <p>Погоджуємо навігацію, блоки контенту та ключові сценарії користувача.</p>
+            </div>
+          </div>
+          <div class="accordion__item">
+            <button type="button" class="accordion__trigger" aria-expanded="false" id="ab-acc-3">
+              Верстка, тема та інтерактив
+            </button>
+            <div class="accordion__panel" role="region" aria-labelledby="ab-acc-3" hidden>
+              <p>Реалізуємо адаптив, доступність і клієнтську логіку без зайвих залежностей.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="footer-year"></span> MiniSite. Усі права застережено.</p>
+    </footer>
+
+    <button type="button" class="back-to-top" hidden aria-label="Повернутися вгору">
+      Вгору
+    </button>
+  </body>
+</html>
